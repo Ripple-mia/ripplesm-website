@@ -1,32 +1,121 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/assets/site.css">
-<title>RippleSM · Qualified leads, delivered to your WhatsApp</title>
-<meta name="description" content="RippleSM runs Meta ads and WhatsApp assistants that turn clicks into qualified, booked appointments for South African businesses.">
-</head><body><header><div class="wrap"><a class="brand" href="/"><img src="/assets/icon.svg" alt="">RippleSM</a><nav><a href="/#how">How it works</a><a href="/#services">Services</a><a href="/#contact">Contact</a></nav></div></header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RippleSM · Marketing for the trades that build South African homes</title>
+<meta name="description" content="RippleSM makes scroll-stopping ad creatives, analyses Meta ads and brings AI into marketing for solar, electrical, pool, painting, roofing, plumbing and real estate businesses.">
+<link rel="icon" href="/assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1798176517">
+<link rel="stylesheet" href="/assets/theme.css?v=1798176517">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="">RippleSM</a>
+    <nav><a href="#trades" data-edit="nav.trades">Trades</a><a href="#what" data-edit="nav.what">What we do</a><a href="#how" data-edit="nav.how">How we work</a><a class="pill" href="#contact" data-edit="nav.cta">Get in touch</a></nav>
+  </div>
+</header>
+
 <main>
-<section class="hero"><div class="ring"></div><div class="wrap">
-<img class="logo" src="/assets/logo.svg" alt="RippleSM: Post with purpose. Watch the ripple effect.">
-<h1>Qualified leads, <em>delivered to your WhatsApp</em> every evening.</h1>
-<p class="lede">We run your Meta ads and the WhatsApp assistant that answers every enquiry, asks the right questions and books the ones worth your time. You only pay for the leads that qualify.</p>
-<a class="btn gold" href="#contact">Talk to us</a><a class="btn ghost" href="#how">See how it works</a>
-</div></section>
-<section id="how"><div class="wrap">
-<div class="kicker">How it works</div><h2>From scroll to site visit</h2>
-<div class="grid">
-<div class="card"><div class="num">1</div><h3>The ad</h3><p>A Click-to-WhatsApp ad on Facebook and Instagram reaches the people who actually buy what you sell.</p></div>
-<div class="card"><div class="num">2</div><h3>The chat</h3><p>A friendly WhatsApp assistant replies in seconds, in English or Afrikaans, and asks a few short questions.</p></div>
-<div class="card"><div class="num">3</div><h3>The booking</h3><p>If they qualify, it books a slot on your calendar. If not, it stays polite and moves on.</p></div>
-<div class="card"><div class="num">4</div><h3>The 6pm summary</h3><p>Every evening you get the qualified leads, what they need, their time slot and what each lead cost.</p></div>
-</div></div></section>
-<section id="services" class="alt"><div class="wrap">
-<div class="kicker">Services</div><h2>Post with purpose. Watch the ripple effect.</h2>
-<div class="grid">
-<div class="card"><h3>Meta ad campaigns</h3><p>Strategy, targeting and budget management, judged by cost per qualified lead, not clicks.</p></div>
-<div class="card"><h3>Ad creative</h3><p>Image and video ads made for your brand every week, ready for your review.</p></div>
-<div class="card"><h3>WhatsApp booking assistants</h3><p>Lead qualification and booking on your own WhatsApp Business number.</p></div>
-</div></div></section>
-<section id="contact" class="cta"><div class="wrap">
-<div class="kicker">Contact</div><h2>Let's fill your calendar</h2>
-<p>Tell us what you sell and who you sell it to. We'll tell you honestly whether this will work for you.</p>
-<a class="btn gold" href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>
-</div></section>
-</main><footer><div class="wrap"><span>© 2026 RippleSM · Western Cape, South Africa</span><span><a href="/privacy/">Privacy policy</a></span></div></footer></body></html>
+<!-- HERO: drag-to-orbit house -->
+<section class="hero" id="top">
+  <div class="stage" id="stage" aria-label="A house you can drag to look around. Tap the glowing points to see each trade.">
+    <div class="backdrop"></div><canvas id="house"></canvas>
+    <div class="shade"></div>
+    <div id="spots"></div>
+  </div>
+
+  <div class="hero-copy">
+    <div class="kicker" data-edit="hero.kicker">Advanced artificial intelligence marketing</div>
+    <h1 data-edit="hero.title">Every trade that completes this house deserves <em>better ads.</em></h1>
+    <p class="lede" data-edit="hero.lede">We make the creatives, read the Meta ads data, analyse it and bring AI into the marketing for the businesses that build, power, maintain and sell South African homes.</p>
+    <div class="actions"><a class="btn gold" href="#contact" data-edit="hero.btn1">Start a project</a><a class="btn ghost" href="#what" data-edit="hero.btn2">What we do</a></div>
+  </div>
+
+  <div class="drag-hint" id="hint"><span class="hand"></span><span class="long" data-edit="hero.hint">Drag to walk around the house · tap a light to explore</span><span class="short" data-edit="hero.hintshort">Drag to look around · tap a light</span></div>
+  <div class="loader" id="loader"><div class="bar"><i id="loadbar"></i></div></div>
+
+  <aside class="card-pop" id="pop" aria-live="polite">
+    <button class="x" id="popx" aria-label="Close">×</button>
+    <div class="pop-kicker" id="popk"></div>
+    <h3 id="poph"></h3>
+    <p id="popp"></p>
+    <ul id="popl"></ul>
+    <button class="back" id="popback" data-edit="pop.back">← Back to overview</button>
+  </aside>
+</section>
+
+<!-- TRADES -->
+<section id="trades" class="trades">
+  <div class="wrap">
+    <div class="kicker" data-edit="trades.kicker">Who we work with</div>
+    <h2 data-edit="trades.title">Built for the businesses behind every home</h2>
+    <p class="sub" data-edit="trades.sub">Homeowners don't buy services, they buy a better home. We make ads that show them exactly that.</p>
+    <div class="trade-grid" id="tradegrid"></div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section id="what" class="what">
+  <div class="wrap">
+    <div class="kicker" data-edit="what.kicker">What we do</div>
+    <h2 data-edit="what.title">Three things, done properly</h2>
+    <div class="pillars">
+      <article class="pillar">
+        <div class="pnum">01</div>
+        <h3 data-edit="what.p1.title">Ad creatives</h3>
+        <p data-edit="what.p1.text">Fresh image and video ads every week, made for your brand, your prices and your area. Real-looking scenes, clear offers, built for the feed.</p>
+        <ul><li data-edit="what.p1.li1">Static, carousel and video ads</li><li data-edit="what.p1.li2">New variations to test every week</li><li data-edit="what.p1.li3">Your branding, every time</li></ul>
+      </article>
+      <article class="pillar">
+        <div class="pnum">02</div>
+        <h3 data-edit="what.p2.title">Meta ads analysis</h3>
+        <p data-edit="what.p2.text">We read your Facebook and Instagram ad numbers and tell you plainly what's working, what's wasting money and what to change next.</p>
+        <ul><li data-edit="what.p2.li1">Cost per lead, not vanity metrics</li><li data-edit="what.p2.li2">Which creative wins, and why</li><li data-edit="what.p2.li3">Clear next steps, in plain language</li></ul>
+      </article>
+      <article class="pillar">
+        <div class="pnum">03</div>
+        <h3 data-edit="what.p3.title">AI in your marketing</h3>
+        <p data-edit="what.p3.text">We use AI to produce more, test faster and learn quicker, so your marketing keeps getting better without your costs going up.</p>
+        <ul><li data-edit="what.p3.li1">Faster creative production</li><li data-edit="what.p3.li2">Smarter testing and reporting</li><li data-edit="what.p3.li3">Workflows that save you hours</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="kicker" data-edit="how.kicker">How we work</div>
+    <h2 data-edit="how.title">A ripple, every week</h2>
+    <ol class="steps">
+      <li><b data-edit="how.s1.title">Brief</b><span data-edit="how.s1.text">You tell us your offers, prices and what's coming up.</span></li>
+      <li><b data-edit="how.s2.title">Create</b><span data-edit="how.s2.text">We make a fresh batch of image and video ads for you to review.</span></li>
+      <li><b data-edit="how.s3.title">Launch &amp; read</b><span data-edit="how.s3.text">Your winners go live and we watch the numbers closely.</span></li>
+      <li><b data-edit="how.s4.title">Improve</b><span data-edit="how.s4.text">We double down on what works and replace what doesn't.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <img class="logo" src="/assets/logo.svg" alt="RippleSM: Post with purpose. Watch the ripple effect.">
+    <h2 data-edit="contact.title">Let's make your next ad the one people stop for.</h2>
+    <p data-edit="contact.text">Tell us what you do and where you work. We'll show you what we'd make.</p>
+    <a class="btn gold wa-link" href="mailto:mia@ripplesm.com"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.6 2 7.4 5.6L19.4 7H4.6ZM4 9v8h16V9l-8 6-8-6Z"/></svg><span data-edit="contact.btn">Contact us</span></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span data-edit="footer.copy">© 2026 RippleSM · South Africa</span><span><a href="/privacy/">Privacy policy</a></span></div></footer>
+
+<script src="/assets/contact.js?v=1798176517"></script>
+<script>window.RIPPLE_TRADE_PAIRS = true;</script>
+<script src="/assets/trades.js?v=1798176517"></script>
+<script src="/assets/house.js?v=1798176517"></script>
+<script src="/assets/ripple.js?v=1798176517"></script>
+</body>
+</html>

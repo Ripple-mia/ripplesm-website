@@ -1,0 +1,3 @@
+/* Site Studio theme overrides. Empty = the default RippleSM look. */
+/* STUDIO {"vars":{},"head":"Bodoni Moda","body":"Montserrat","el":{"trades.sub":{"ls":9}}} */
+[data-edit="trades.sub"]{letter-spacing:0.09em!important}
