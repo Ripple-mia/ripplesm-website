@@ -21,7 +21,7 @@
     const bgFor = which => pair ? `background-image:url(/assets/trades/${t.id}-${which}.jpg)`
                                 : `background-image:url(/assets/house.jpg);background-position:${t.crop}`;
     b.innerHTML = (pair ? `<div class="bg before" style="${bgFor('before')}"></div><div class="bg after" style="${bgFor('after')}"></div>
-        <span class="hint-pill">${touch ? 'Scroll' : 'Hover'} to finish the job</span>`
+        <span class="hint-pill">${touch ? 'Before' : 'Hover to finish the job'}</span>`
                         : `<div class="bg" style="${bgFor('after')}"></div>`) +
       `<div class="n">${t.n}</div><h3>${t.who}</h3><p>${t.h}</p>`;
     if (pair) {
@@ -35,16 +35,21 @@
     b.dataset.trade = t.id;
     grid.appendChild(b);
   });
-  if (touch) {                          // phones: the job finishes itself as the card scrolls up the screen
-    grid.classList.add('scrolly');
-    let ticking = false;
+  if (touch) {                          // phones: the page stops on each card, waits, then the job finishes itself
+    const WAIT = 2000;                  // how long the "before" photo stays up, in ms
+    grid.classList.add('scrolly'); document.documentElement.classList.add('card-stops');
+    grid.style.setProperty('--wait', WAIT + 'ms');
+    const cards = [...grid.querySelectorAll('.trade.pair')];
+    let cur = null, timer = 0, ticking = false;
     const upd = () => {
-      ticking = false; const vh = innerHeight;
-      grid.querySelectorAll('.trade.pair').forEach(c => {
-        const r = c.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.5)));
-        c.style.setProperty('--p', p.toFixed(3)); c.classList.toggle('done', p > 0.97);
-      });
+      ticking = false; const mid = innerHeight / 2;
+      const now = cards.find(c => { const r = c.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }) || null;
+      if (now === cur) return;
+      clearTimeout(timer); if (cur) cur.classList.remove('waiting');
+      cur = now;
+      if (!cur || cur.classList.contains('done')) return;
+      cur.classList.add('waiting');
+      timer = setTimeout(() => { now.classList.remove('waiting'); now.classList.add('done'); }, WAIT);
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     addEventListener('resize', upd); upd();

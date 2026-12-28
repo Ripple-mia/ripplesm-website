@@ -212,7 +212,13 @@ body.card-open .hero-copy .actions{pointer-events:none}
 .trade>.hint-pill{position:absolute;top:16px;right:16px;left:auto;width:auto}
 .trade.pair{min-height:280px}
 
-/* phones: scroll-driven "build" reveal, rising from the bottom of the card */
-.scrolly .trade.pair .after{clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0);transition:none;transform:none}
+/* phones: the page stops on each card, the "before" photo holds, then the finished job rises from the bottom */
+.card-stops{scroll-snap-type:y proximity}
+.scrolly .trade.pair{scroll-snap-align:center;scroll-snap-stop:always}
+.scrolly .trade.reveal{transform:none}
+.scrolly .trade.pair .after{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.45,.05,.25,1);transform:none}
 .scrolly .trade.pair.done .after{clip-path:inset(0 0 0 0)}
-.scrolly .trade.pair .hint-pill{opacity:calc(1 - var(--p,0) * 1.4)}
+.scrolly .hint-pill{overflow:hidden}
+.scrolly .hint-pill::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.scrolly .waiting .hint-pill::after{transform:none;transition:transform var(--wait,2s) linear}
+@media(prefers-reduced-motion:reduce){.card-stops{scroll-snap-type:none}}
